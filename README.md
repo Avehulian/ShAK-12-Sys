@@ -43,3 +43,8 @@ The build output under `bin/Release/ShAK-12-Sys/` is the mod folder.
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## Credits
+
+* Original mod: **Avehulian**
+* This is an original SPT 4.1.6 server mod.
