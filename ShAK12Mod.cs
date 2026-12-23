@@ -82,16 +82,12 @@ public sealed class ShAK12Mod(
             return;
         }
 
-        // TemplateItemProperties is a record with a lazily-created ExtensionData dictionary
-        // and a non-nullable PlayFuzeSound bool. Both would otherwise be copied onto the
-        // clone by CustomItemService and could wipe base-item data, so neutralise them:
-        // only values that were actually present in the JSON should be applied.
+        // SPT 5.0 tracks which TemplateItemProperties members were explicitly assigned
+        // (see TemplateItemProperties.IsAssigned) and CustomItemService only copies those,
+        // so the sparse overrides in db/nerv_inv leave every other value of the cloned
+        // base item untouched. The 4.1.x workaround that neutralised ExtensionData and
+        // the non-nullable PlayFuzeSound flag is no longer needed.
         var overrides = config.OverrideProperties!;
-        overrides.ExtensionData = null;
-        if (templateTable.Items.TryGetValue(config.ItemTplToClone, out var itemToClone) && itemToClone.Properties is not null)
-        {
-            overrides.PlayFuzeSound = itemToClone.Properties.PlayFuzeSound;
-        }
 
         var result = customItemService.CreateItemFromClone(
             new NewItemFromCloneDetails

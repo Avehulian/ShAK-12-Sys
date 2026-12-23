@@ -7,16 +7,17 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <OutputType>Library</OutputType>
-    <Version>1.5.0</Version>
+    <Version>2.0.0</Version>
     <Authors>Avehulian</Authors>
-    <Description>ShAK-12-Sys for SPT 4.1.6</Description>
+    <Description>ShAK-12-Sys for SPT 5.0.0</Description>
     <RepositoryUrl>https://github.com/Avehulian/ShAK-12-Sys</RepositoryUrl>
-    <!-- Where the SPT 4.1.6 server lives. Override with -p:SptRuntime=... if you move it. -->
-    <SptRuntime Condition="'$(SptRuntime)' == ''">C:\FikaServer-4.1.6-40743\SPT_Runtime</SptRuntime>
+    <!-- Where the SPT 5.0.0 server lives. Override with -p:SptRuntime=... if you move it. -->
+    <SptRuntime Condition="'$(SptRuntime)' == ''">C:\SPTarkov-5.0.0\SPT_Runtime</SptRuntime>
     <OutputPath>bin\$(Configuration)\$(AssemblyName)\</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <GenerateDependencyFile>false</GenerateDependencyFile>
     <EnableDefaultContentItems>false</EnableDefaultContentItems>
+    <StaticWebAssetsEnabled>false</StaticWebAssetsEnabled>
   </PropertyGroup>
 
   <ItemGroup>
